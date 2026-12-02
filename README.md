@@ -1,10 +1,10 @@
-# Cucumber con resultados en Jira Xray y Azure DevOps Test Plans (2023)
+# Cucumber con resultados en Jira Xray y Azure DevOps Test Plans
 
-Maqueta de la Factory DevOps de Tsoft (agosto de 2023): pruebas de interfaz con Selenium y Cucumber, ejecutadas con Gradle desde Jenkins, que publican sus resultados en **dos** herramientas de gestión de pruebas por API: Jira Xray Cloud y **Azure DevOps Test Plans**.
+Maqueta de la Factory DevOps de Tsoft: pruebas de interfaz con Selenium y Cucumber, ejecutadas con Gradle desde Jenkins, que publican sus resultados en **dos** herramientas de gestión de pruebas por API: Jira Xray Cloud y **Azure DevOps Test Plans**.
 
 > **Repositorio histórico, archivado.** Los escenarios apuntaban al sitio de un banco cliente y se volvieron genéricos (`banco.example.com`), así que ya no son ejecutables. La suite viva, que corre en contenedores contra un banco de demostración, está en [regresion-banca-cucumber](https://github.com/reyalejandro/regresion-banca-cucumber). Lo que vale de este repo es la integración con Azure Test Plans.
 
-> **English summary.** Archived 2023 mock-up: Cucumber + Selenium run with Gradle from a parameterized Jenkins pipeline, importing results into Jira Xray Cloud and updating test-case outcomes in Azure DevOps Test Plans through its REST API (`AzureResults.java`). Scenarios targeted a client site and were made generic, so they are no longer runnable; the live suite is in `regresion-banca-cucumber`.
+> **English summary.** Archived Tsoft mock-up: Cucumber + Selenium run with Gradle from a parameterized Jenkins pipeline, importing results into Jira Xray Cloud and updating test-case outcomes in Azure DevOps Test Plans through its REST API (`AzureResults.java`). Scenarios targeted a client site and were made generic, so they are no longer runnable; the live suite is in `regresion-banca-cucumber`.
 
 ## Flujo
 
@@ -35,6 +35,6 @@ flowchart LR
 
 ## Qué cambiaría hoy
 
-- En 2023 el token estaba escrito en la clase; hoy se lee de variables de entorno (ya corregido en el historial) y en Jenkins se inyectaría con `withCredentials`.
+- El código original tenía el token escrito en la clase. Se reescribió el historial y las credenciales se sacaron de los archivos actuales, que hoy las leen de variables de entorno; en Jenkins se inyectarían con `withCredentials`.
 - Cuatro llamadas por escenario: hoy pediría todos los puntos del plan una sola vez y actualizaría en lote.
 - La clase duplica el armado del header de autenticación en cada método: iría en un cliente HTTP compartido, con reintentos.
