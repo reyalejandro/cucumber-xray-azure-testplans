@@ -35,6 +35,6 @@ flowchart LR
 
 ## Qué cambiaría hoy
 
-- El código original tenía el token escrito en la clase. Se reescribió el historial y las credenciales se sacaron de los archivos actuales, que hoy las leen de variables de entorno; en Jenkins se inyectarían con `withCredentials`.
+- El código original tenía el token escrito en la clase. Se reescribió el historial y las credenciales se sacaron de los archivos actuales: el token de Azure DevOps se lee de variables de entorno, y `tokenXray.sh` lee las credenciales de Xray de un archivo local `infra/cloud_auth.json` que no está en el repo. En Jenkins se inyectarían con `withCredentials`.
 - Cuatro llamadas por escenario: hoy pediría todos los puntos del plan una sola vez y actualizaría en lote.
 - La clase duplica el armado del header de autenticación en cada método: iría en un cliente HTTP compartido, con reintentos.
